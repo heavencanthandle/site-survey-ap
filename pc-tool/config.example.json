@@ -1,0 +1,7 @@
+{
+  "drive_folder": "G:\\My Drive\\SiteSurvey",
+  "database": "C:\\SiteSurvey\\survey.db",
+  "whisper_model": "large-v3-turbo",
+  "device": "auto",
+  "language": "en"
+}
