@@ -1,11 +1,10 @@
-import { Picker } from '@react-native-picker/picker';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, ScrollView, Text, View } from 'react-native';
 import * as db from '../../src/db';
 import { JOB_TYPES } from '../../src/surveys/templates';
-import { Button, Field, Screen, colors } from '../../src/components/ui';
+import { Button, Chips, Field, Screen, colors } from '../../src/components/ui';
 
 export default function NewJob() {
   const [clientName, setClientName] = useState('');
@@ -36,11 +35,9 @@ export default function NewJob() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={{ padding: 16 }} keyboardShouldPersistTaps="handled">
-        <Text style={{ fontSize: 13, color: colors.muted, marginBottom: 4 }}>Job type</Text>
-        <View style={{ backgroundColor: colors.card, borderRadius: 8, borderWidth: 1, borderColor: colors.line, marginBottom: 12 }}>
-          <Picker selectedValue={jobType} onValueChange={(v) => setJobType(v)}>
-            {JOB_TYPES.map((t) => <Picker.Item key={t.key} label={t.label} value={t.key} />)}
-          </Picker>
+        <Text style={{ fontSize: 13, color: colors.muted, marginBottom: 6 }}>Job type</Text>
+        <View style={{ marginBottom: 14 }}>
+          <Chips options={JOB_TYPES.map((t) => ({ key: t.key, label: t.label }))} value={jobType} onChange={setJobType} />
         </View>
         <Field label="Client name" value={clientName} onChangeText={setClientName} />
         <Field label="Phone" value={clientPhone} onChangeText={setClientPhone} keyboardType="phone-pad" />
